@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Will You Be My Valentine?</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Poppins:wght@400;600&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <style>
+        /* Simple inline styles for the panel */
+        #valentine-panel {
+            position: fixed;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            background: rgba(255,255,255,0.95);
+            padding: 40px;
+            border-radius: 15px;
+            box-shadow: 0 0 20px rgba(0,0,0,0.2);
+            text-align: center;
+            z-index: 1000;
+        }
+        #valentine-panel input {
+            padding: 12px;
+            font-size: 16px;
+            border-radius: 8px;
+            border: 1px solid #ccc;
+            margin-top: 15px;
+            width: 80%;
+        }
+        #valentine-panel button {
+            margin-top: 20px;
+            background-color:#ff5c8d;
+            color:white;
+            padding:12px 25px;
+            border:none;
+            border-radius:8px;
+            font-size:16px;
+            cursor:pointer;
+        }
+        #valentine-panel #error { color:red; margin-top:10px; }
+        #valentine-panel #hint { color:#ff5c8d; margin-top:10px; }
+        /* Hide game-container initially */
+        #game-container {
+            display: none;
+        }
+    </style>
+</head>
+
+<body>
+    <!-- Valentine Password Panel -->
+    <div id="valentine-panel">
+        <h1>💌 Secret Valentine Panel 💌</h1>
+        <p id="hint">Hint: The password is my complete name</p>
+        <input type="text" id="password-input" placeholder="Enter password">
+        <br>
+        <button id="password-btn">Submit</button>
+        <p id="error"></p>
+    </div>
+
+    <div id="game-container">
+        <canvas id="gameCanvas"></canvas>
+
+        <!-- UI Overlay -->
+        <div id="ui-layer">
+            <div id="score-board">
+                <span>❤️ Love Meter: </span>
+                <div class="progress-bar">
+                    <div id="love-fill"></div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Start Screen -->
+        <div id="start-screen" class="screen active">
+            <h1>Catch the Love!</h1>
+            <p>Catch enough hearts to reveal a special question...</p>
+            <button id="start-btn" class="btn">Start Game</button>
+        </div>
+
+        <!-- Proposal Modal (Hidden initially) -->
+        <div id="proposal-screen" class="screen hidden">
+            <div class="proposal-content">
+                <h1>Will You Be My Valentine?</h1>
+                <p class="sub-text">You caught my heart! Now I have to ask...</p>
+                <div class="buttons">
+                    <button id="yes-btn" class="btn yes-btn">YES!</button>
+                    <button id="no-btn" class="btn no-btn">No</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Celebration Overlay -->
+        <div id="celebration-screen" class="screen hidden">
+            <h1>Happy Valentines </h1>
+            <p>I love you!</p>
+        </div>
+    </div>
+
+    <script>
+        // Password logic
+        const valentinePanel = document.getElementById('valentine-panel');
+        const passwordInput = document.getElementById('password-input');
+        const passwordBtn = document.getElementById('password-btn');
+        const errorText = document.getElementById('error');
+        const gameContainer = document.getElementById('game-container');
+
+        passwordBtn.addEventListener('click', () => {
+            if(passwordInput.value.trim() === "Jade Apolinario") {
+                valentinePanel.style.display = "none"; // Hide panel
+                gameContainer.style.display = "block";  // Show game container
+            } else {
+                errorText.textContent = "Wrong password! Try again.";
+            }
+        });
+    </script>
+
+    <script src="script.js"></script>
+</body>
+</html>
